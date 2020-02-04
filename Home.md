@@ -16,7 +16,7 @@
 
 2. Get the count of all faculty members.
 
-> db.faculty.find().count()
+> db.faculty.count()
 
 `10`
 
