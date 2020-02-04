@@ -98,3 +98,21 @@
 > db.faculty.find( { $or: [{"subjects": "JAVA" },{"type" : "Part Time"} ] }).count()
 
 `7`
+
+**8. Add the following new faculty members:**
+
+`{ "name":"Suresh Babu", "age":55,"gender":"M","exp":25,subjects:["MATHS","DE"],"type":"Full Time", "qualification":"Ph.D"}`
+
+**9. Update the data of all faculty members by increment their age and exp by one year.**
+
+**10. Update the faculty “Sivani” with the following data: update qualification to “Ph.D” and type to “Full Time”.**
+
+**11. Update all faculty members who are teaching “MATHS” such that they should now also teach “PSK”.**
+
+**12. Delete all faculty members whose age is more than 55 years.**
+
+**13. Get only the name and qualification of all faculty members.**
+
+**14. Get the name, qualification and exp of all faculty members and display the same in ascending order of exp.**
+
+**15. Sort the faculty details by their age (descending order) and get the details of the first five faculty members only.**
