@@ -63,3 +63,20 @@
 
 `5`
 
+**6. Get all the faculty members who teach “MATHS” and whose age is more than 30 years and qualification must be “Ph.D”.**
+
+> db.faculty.find( { $and: [{"subjects": "MATHS" },{"age" : { $gt: 30} }, {"qualification" : "Ph.D"} ] }).pretty()
+
+`{`
+        `"_id" : ObjectId("5e38f46df6c4ddfc32c5abf4"),`
+        `"name" : "Latha",`
+        `"age" : 40,`
+        `"gender" : "F",`
+        `"exp" : 13,`
+        `"subjects" : [`
+                `"MATHS"`
+        `],`
+        `"type" : "Full Time",`
+        `"qualification" : "Ph.D"`
+`}`
+
