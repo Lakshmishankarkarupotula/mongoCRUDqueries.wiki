@@ -131,14 +131,65 @@
 
 **9. Update the data of all faculty members by increment their age and exp by one year.**
 
+> db.faculty.updateMany({},{$inc:{age:1,exp:1}})
+
+`{ "acknowledged" : true, "matchedCount" : 11, "modifiedCount" : 11 }`
+
 **10. Update the faculty “Sivani” with the following data: update qualification to “Ph.D” and type to “Full Time”.**
+
+> db.faculty.updateMany({name:"Sivani"},{$set:{qualification:"Ph.D",type:"Full Time"}})
+
+`{ "acknowledged" : true, "matchedCount" : 1, "modifiedCount" : 1 }`
 
 **11. Update all faculty members who are teaching “MATHS” such that they should now also teach “PSK”.**
 
+> db.faculty.updateMany({subjects:"MATHS"},{$push:{subjects:"PSK"}})
+
+`{ "acknowledged" : true, "matchedCount" : 3, "modifiedCount" : 3 }`
+
 **12. Delete all faculty members whose age is more than 55 years.**
+
+> db.faculty.deleteMany({age:{$gt:55}})
+
+`{ "acknowledged" : true, "deletedCount" : 1 }`
+
 
 **13. Get only the name and qualification of all faculty members.**
 
+> db.faculty.find({},{name:1,_id:0,qualification:1});
+
+`{ "name" : "Krish", "qualification" : "M.Tech" }`
+`{ "name" : "Manoj", "qualification" : "Ph.D" }`
+`{ "name" : "Anush", "qualification" : "M.Tech" }`
+`{ "name" : "Suresh", "qualification" : "Ph.D" }`
+`{ "name" : "Rajesh", "qualification" : "M.Tech" }`
+`{ "name" : "Mani", "qualification" : "Ph.D" }`
+`{ "name" : "Sivani", "qualification" : "Ph.D" }`
+`{ "name" : "Nagesh", "qualification" : "Ph.D" }`
+`{ "name" : "Nagesh", "qualification" : "Ph.D" }`
+`{ "name" : "Latha", "qualification" : "Ph.D" }`
+
 **14. Get the name, qualification and exp of all faculty members and display the same in ascending order of exp.**
 
+> db.faculty.find({},{name:1,_id:0,qualification:1,exp:1}).sort({exp:-1})
+
+`{ "name" : "Latha", "exp" : 14, "qualification" : "Ph.D" }`
+`{ "name" : "Manoj", "exp" : 13, "qualification" : "Ph.D" }`
+`{ "name" : "Nagesh", "exp" : 12, "qualification" : "Ph.D" }`
+`{ "name" : "Krish", "exp" : 11, "qualification" : "M.Tech" }`
+`{ "name" : "Mani", "exp" : 11, "qualification" : "Ph.D" }`
+`{ "name" : "Suresh", "exp" : 10, "qualification" : "Ph.D" }`
+`{ "name" : "Nagesh", "exp" : 10, "qualification" : "Ph.D" }`
+`{ "name" : "Anush", "exp" : 9, "qualification" : "M.Tech" }`
+`{ "name" : "Sivani", "exp" : 9, "qualification" : "Ph.D" }`
+`{ "name" : "Rajesh", "exp" : 8, "qualification" : "M.Tech" }`
+
 **15. Sort the faculty details by their age (descending order) and get the details of the first five faculty members only.**
+
+> db.faculty.find({}).sort({age:-1}).limit(5)
+
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abee"), "name" : "Suresh", "age" : 41, "gender" : "M", "exp" : 10, "subjects" : [ "JAVA", "DBMS", "NETWORKING" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf4"), "name" : "Latha", "age" : 41, "gender" : "F", "exp" : 14, "subjects" : [ "MATHS", "PSK" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf2"), "name" : "Nagesh", "age" : 40, "gender" : "M", "exp" : 12, "subjects" : [ "JAVA", "DBMS", "NETWORKING" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abec"), "name" : "Manoj", "age" : 39, "gender" : "M", "exp" : 13, "subjects" : [ "JAVA", "DBMS" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf0"), "name" : "Mani", "age" : 39, "gender" : "F", "exp" : 11, "subjects" : [ "JAVA", "DBMS", "OS" ], "type" : "Part Time", "qualification" : "Ph.D" }`
