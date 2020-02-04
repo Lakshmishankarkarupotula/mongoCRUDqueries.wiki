@@ -80,3 +80,7 @@
         `"qualification" : "Ph.D"`
 `}`
 
+>  db.faculty.find( { $and: [{"subjects": "MATHS" },{"age" : { $gt: 30} }, {"qualification" : "Ph.D"} ] }).pretty().count()
+
+`1`
+
