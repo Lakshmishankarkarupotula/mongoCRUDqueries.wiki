@@ -20,3 +20,18 @@
 
 `10`
 
+3. 
+
+> db.faculty.find( { "qualification" : "Ph.D" })
+
+
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abec"), "name" : "Manoj", "age" : 38, "gender" : "M", "exp" : 12, "subjects" : [ "JAVA", "DBMS" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abee"), "name" : "Suresh", "age" : 40, "gender" : "M", "exp" : 9, "subjects" : [ "JAVA", "DBMS", "NETWORKING" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf0"), "name" : "Mani", "age" : 38, "gender" : "F", "exp" : 10, "subjects" : [ "JAVA", "DBMS", "OS" ], "type" : "Part Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf2"), "name" : "Nagesh", "age" : 39, "gender" : "M", "exp" : 11, "subjects" : [ "JAVA", "DBMS", "NETWORKING" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf3"), "name" : "Nagesh", "age" : 35, "gender" : "M", "exp" : 9, "subjects" : [ "JAVA", ".Net", "NETWORKING" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+`{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf4"), "name" : "Latha", "age" : 40, "gender" : "F", "exp" : 13, "subjects" : [ "MATHS" ], "type" : "Full Time", "qualification" : "Ph.D" }`
+
+> db.faculty.find( { "qualification" : "Ph.D" }).count()
+
+`6`
