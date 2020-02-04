@@ -59,3 +59,7 @@
 `{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf3"), "name" : "Nagesh", "age" : 35, "gender" : "M", "exp" : 9, "subjects" : [ "JAVA", ".Net", "NETWORKING" ], "type" : "Full Time", "qualification" : "Ph.D" }`
 `{ "_id" : ObjectId("5e38f46df6c4ddfc32c5abf4"), "name" : "Latha", "age" : 40, "gender" : "F", "exp" : 13, "subjects" : [ "MATHS" ], "type" : "Full Time", "qualification" : "Ph.D" }`
 
+> db.faculty.find( { $or: [{"subjects": "MATHS" },{"subjects" : "NETWORKING"} ] }).count()
+
+`5`
+
