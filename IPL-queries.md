@@ -1,10 +1,10 @@
 **1.  Fetch Team Label**
 
-`>db.IPLcollection.aggregate([`
-    `{$group:{_id:null,"Labels": {$addToSet:"$label"}} },`
-    `{$project:{"Team Labels":"$Labels",_id:0} }`
+_db.IPLcollection.aggregate([_
+    _{$group:{_id:null,"Labels": {$addToSet:"$label"}} },_
+    _{$project:{"Team Labels":"$Labels",_id:0} }_
     
-`])`
+_])_
 
 **2 Players name Teamwise**
 
