@@ -1,14 +1,10 @@
 **1.  Fetch Team Label**
 
-`> db.IPLcollection.find({},{"label":1,_id:0})`
-`{ "label" : "MI" }`
-`{ "label" : "DC" }`
-`{ "label" : "KXIP" }`
-`{ "label" : "KKR" }`
-`{ "label" : "RR" }`
-`{ "label" : "RCB" }`
-`{ "label" : "SRH" }`
-`{ "label" : "CSK" }`
+`>db.IPLcollection.aggregate([`
+    `{$group:{_id:null,"Labels": {$addToSet:"$label"}} },`
+    `{$project:{"Team Labels":"$Labels",_id:0} }`
+    
+`])`
 
 **2 Players name Teamwise**
 
