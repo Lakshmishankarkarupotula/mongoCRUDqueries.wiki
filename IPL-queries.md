@@ -24,3 +24,43 @@
     {$project:{"Team Labels":"$label","Home":"$home","Coach":"$coach",_id:0} }
 
 ])
+
+**4. Role Count Teamwise**
+
+>db.IPLcollection.aggregate([
+
+    {$unwind:"$players"},
+    {$group:{_id:{"Label":"$label","players":"$players.role"},"Count":{"$sum":1}}},
+    {$project:{"Team":"$_id.Label","Role":"$_id.players","Count":"$Count",_id:0}},
+    {$sort:{"Team":1}}
+])
+
+**5. Role Statistics Teamwise**
+
+>db.IPLcollection.aggregate([
+
+    {$unwind:"$players"},
+    {$group:{_id:{"Label":"$label","players":"$players.role"},"Count":{"$sum":1},"Price":{"$sum":"$players.price"} }},
+    {$project:{"Team":"$_id.Label","Role":"$_id.players","Count":"$Count","Price":"$Price",_id:0}},
+    {$sort:{"Team":1}}
+])
+
+**6. Sort Player by Salary**
+
+>db.IPLcollection.aggregate([
+
+    {$unwind:"$players"},
+    {$group:{_id:{"Player":"$players.player","Label":"$label","Role":"$players.role","Price":"$players.price"}}},
+    {$project:{"Player":"$_id.Player","Team":"$_id.Label","Role":"$_id.Role","Price":"$_id.Price",_id:0}},
+    {$sort:{"Price":-1}}
+])
+
+**9. Total Spending Teamwise**
+
+>db.IPLcollection.aggregate([
+        
+        {$unwind:"$players"},
+        {$group:{_id:"$label","total": {$sum:"$players.price"}} },
+        {$project:{"Label":"$Label","total":1}}
+        
+])
