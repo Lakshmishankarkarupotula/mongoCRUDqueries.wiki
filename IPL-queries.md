@@ -55,6 +55,27 @@
     {$sort:{"Price":-1}}
 ])
 
+7. Maximum Paid Player By Role
+ 
+>db.IPLcollection.aggregate([
+
+    {$unwind:"$players"},
+    {$match:{"players.role":"Wicket Keeper"}},
+    {$group:{_id:{"Label":"$label","Role":"$players.role","Name":"$players.player","Price":"$players.price"},"Count":{"$sum":1} }},
+    {$project:{"Name":"$_id.Name","Team":"$_id.Label","Role":"$_id.Role","Price":"$_id.Price",_id:0}},
+    {$sort:{"Price":-1}}
+])
+
+8. Player Name Role Wise for a selected Team
+
+>db.IPLcollection.aggregate([
+
+    {$unwind:"$players"},
+    {$group:{_id:{"Label":"$label","Role":"$players.role","Name":"$players.player","Price":"$players.price"},"Count":{"$sum":1} }},
+    {$project:{"Name":"$_id.Name","Team":"$_id.Label","Role":"$_id.Role","Price":"$_id.Price",_id:0}},
+    {$sort:{"Team":1,"Role":1}}
+])
+
 **9. Total Spending Teamwise**
 
 >db.IPLcollection.aggregate([
